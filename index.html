@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero41 - Loja de Beats Profissionais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f0f13;
+            color: #ffffff;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+        
+        .beat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 255, 0.2);
+        }
+        
+        .player-controls {
+            background: rgba(15, 15, 19, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        }
+        
+        .genre-tag {
+            transition: all 0.3s ease;
+        }
+        
+        .genre-tag:hover {
+            transform: scale(1.05);
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navbar -->
+    <nav class="gradient-bg fixed w-full z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <i class="fas fa-music text-blue-500 text-2xl mr-2"></i>
+                    <span class="text-white font-bold text-xl">Zero<span class="text-blue-400">41</span></span>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-white bg-blue-600">Início</a>
+                        <a href="#beats" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700">Beats</a>
+                        <a href="#precos" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700">Planos</a>
+                        <a href="#sobre" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700">Sobre</a>
+                        <a href="#contato" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700">Contato</a>
+                    </div>
+                </div>
+                
+                <!-- User/Auth -->
+                <div class="hidden md:block">
+                    <div class="ml-4 flex items-center md:ml-6">
+                        <button class="p-1 rounded-full text-gray-400 hover:text-white focus:outline-none">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="ml-1">(0)</span>
+                        </button>
+                        <div class="ml-3 relative">
+                            <div>
+                                <button class="max-w-xs flex items-center text-sm rounded-full focus:outline-none">
+                                    <span class="inline-block h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center">
+                                        <i class="fas fa-user text-white"></i>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-400 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-24 pb-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex md:items-center md:justify-between">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">
+                        Beats <span class="text-blue-400">Exclusivos</span> para sua Música
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-8">
+                        Adquira beats profissionais de alta qualidade para seus projetos musicais. 
+                        Licenças flexíveis para todos os tipos de uso.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#beats" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 text-center">
+                            Explorar Beats
+                        </a>
+                        <a href="#precos" class="bg-transparent hover:bg-gray-800 text-white font-bold py-3 px-6 border border-gray-600 rounded-lg transition duration-300 text-center">
+                            Ver Planos
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <div class="absolute -top-6 -left-6 w-32 h-32 bg-purple-600 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+                        <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-blue-600 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+                        <div class="relative bg-gray-800 bg-opacity-50 p-8 rounded-2xl shadow-2xl backdrop-filter backdrop-blur-sm border border-gray-700">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-semibold">Destaque da Semana</h3>
+                                <span class="bg-blue-600 text-xs px-2 py-1 rounded-full">NOVO</span>
+                            </div>
+                            <div class="mb-4">
+                                <h4 class="text-lg font-medium">"Midnight Dreams"</h4>
+                                <p class="text-gray-400 text-sm">Trap Melódico • 92 BPM</p>
+                            </div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-play text-white"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-gray-400">Ouvindo agora</div>
+                                        <div class="text-sm">1.2K plays</div>
+                                    </div>
+                                </div>
+                                <span class="text-xl font-bold">R$ 49,90</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-400">
+                                <span>0:30</span>
+                                <span>3:12</span>
+                            </div>
+                            <div class="progress-bar mt-1 rounded-full">
+                                <div class="progress rounded-full w-1/3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Search and Filters -->
+        <section id="beats" class="mb-16">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold mb-4 md:mb-0">Nossos <span class="text-blue-400">Beats</span></h2>
+                <div class="relative w-full md:w-64">
+                    <input type="text" placeholder="Buscar beats..." class="w-full bg-gray-800 border border-gray-700 rounded-lg py-2 px-4 pl-10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+            </div>
+            
+            <!-- Genre Filters -->
+            <div class="mb-8 overflow-x-auto">
+                <div class="flex space-x-2 pb-2">
+                    <button class="genre-tag bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-medium">Todos</button>
+                    <button class="genre-tag bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-1 rounded-full text-sm font-medium">Trap</button>
+                    <button class="genre-tag bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-1 rounded-full text-sm font-medium">Hip Hop</button>
+                    <button class="genre-tag bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-1 rounded-full text-sm font-medium">R&B</button>
+                    <button class="genre-tag bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-1 rounded-full text-sm font-medium">Drill</button>
+                    <button class="genre-tag bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-1 rounded-full text-sm font-medium">Pop</button>
+                    <button class="genre-tag bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-1 rounded-full text-sm font-medium">Eletrônica</button>
+                </div>
+            </div>
+            
+            <!-- Beats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Beat 1 -->
+                <div class="beat-card bg-gray-800 rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27d1f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Beat cover" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition duration-300">
+                            <button class="play-button bg-blue-600 hover:bg-blue-700 text-white rounded-full w-12 h-12 flex items-center justify-center">
+                                <i class="fas fa-play text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg">Urban Flow</h3>
+                            <span class="bg-purple-600 text-white text-xs px-2 py-1 rounded-full">POPULAR</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-3">Hip Hop • 85 BPM</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-gray-400 text-sm">
+                                <i class="fas fa-play mr-1"></i>
+                                <span>1.5K</span>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-gray-300 line-through text-sm">R$ 89,90</p>
+                                <p class="text-blue-400 font-bold">R$ 59,90</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-medium transition duration-300">
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Beat 2 -->
+                <div class="beat-card bg-gray-800 rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Beat cover" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition duration-300">
+                            <button class="play-button bg-blue-600 hover:bg-blue-700 text-white rounded-full w-12 h-12 flex items-center justify-center">
+                                <i class="fas fa-play text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg">Midnight Dreams</h3>
+                            <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">NOVO</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-3">Trap • 92 BPM</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-gray-400 text-sm">
+                                <i class="fas fa-play mr-1"></i>
+                                <span>856</span>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-400 font-bold">R$ 49,90</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-medium transition duration-300">
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Beat 3 -->
+                <div class="beat-card bg-gray-800 rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1496293455970-f8581aae0e3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Beat cover" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition duration-300">
+                            <button class="play-button bg-blue-600 hover:bg-blue-700 text-white rounded-full w-12 h-12 flex items-center justify-center">
+                                <i class="fas fa-play text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg">Dark Alley</h3>
+                            <span class="bg-red-600 text-white text-xs px-2 py-1 rounded-full">LIMITADO</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-3">Drill • 140 BPM</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-gray-400 text-sm">
+                                <i class="fas fa-play mr-1"></i>
+                                <span>2.3K</span>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-400 font-bold">R$ 79,90</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-medium transition duration-300">
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Beat 4 -->
+                <div class="beat-card bg-gray-800 rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Beat cover" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition duration-300">
+                            <button class="play-button bg-blue-600 hover:bg-blue-700 text-white rounded-full w-12 h-12 flex items-center justify-center">
+                                <i class="fas fa-play text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg">Summer Vibes</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-3">Pop • 100 BPM</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-gray-400 text-sm">
+                                <i class="fas fa-play mr-1"></i>
+                                <span>1.1K</span>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-400 font-bold">R$ 39,90</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-medium transition duration-300">
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 text-center">
+                <button class="bg-gray-800 hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-lg border border-gray-700 transition duration-300">
+                    Carregar Mais Beats
+                </button>
+            </div>
+        </section>
+        
+        <!-- Pricing Section -->
+        <section id="precos" class="mb-16 py-12 bg-gray-800 rounded-xl px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2">Planos de <span class="text-blue-400">Licenciamento</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Escolha o plano que melhor atende às suas necessidades. Todos os planos incluem arquivos de alta qualidade e suporte.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Basic Plan -->
+                <div class="bg-gray-900 rounded-xl p-6 shadow-lg border border-gray-700">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-bold mb-2">Básico</h3>
+                        <p class="text-gray-400 mb-4">Para projetos não comerciais</p>
+                        <div class="text-3xl font-bold mb-4">R$ 49,90<span class="text-sm font-normal text-gray-400">/beat</span></div>
+                        <button class="w-full bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg font-medium transition duration-300">
+                            Selecionar
+                        </button>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Uso não comercial</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Distribuição limitada</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-red-500 mr-2"></i>
+                            <span>Sem monetização</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-red-500 mr-2"></i>
+                            <span>Sem uso em plataformas</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-red-500 mr-2"></i>
+                            <span>Sem stems</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Premium Plan -->
+                <div class="bg-gray-900 rounded-xl p-6 shadow-lg border-2 border-blue-600 transform scale-105 z-10">
+                    <div class="text-center mb-6">
+                        <div class="flex justify-center mb-2">
+                            <span class="bg-blue-600 text-white text-xs px-3 py-1 rounded-full">MAIS POPULAR</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Premium</h3>
+                        <p class="text-gray-400 mb-4">Para artistas independentes</p>
+                        <div class="text-3xl font-bold mb-4">R$ 99,90<span class="text-sm font-normal text-gray-400">/beat</span></div>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-medium transition duration-300">
+                            Selecionar
+                        </button>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Uso comercial</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Até 500.000 streams</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Monetização permitida</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>1 plataforma de streaming</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-red-500 mr-2"></i>
+                            <span>Stems básicos</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Unlimited Plan -->
+                <div class="bg-gray-900 rounded-xl p-6 shadow-lg border border-gray-700">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-bold mb-2">Ilimitado</h3>
+                        <p class="text-gray-400 mb-4">Para grandes projetos</p>
+                        <div class="text-3xl font-bold mb-4">R$ 199,90<span class="text-sm font-normal text-gray-400">/beat</span></div>
+                        <button class="w-full bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg font-medium transition duration-300">
+                            Selecionar
+                        </button>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Uso comercial ilimitado</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Streams ilimitados</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Monetização completa</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Todas plataformas</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Stems completos</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="sobre" class="mb-16">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27d1f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Producer working" class="rounded-xl shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-4">Sobre <span class="text-blue-400">Nós</span></h2>
+                    <p class="text-gray-400 mb-4">
+                        A Zero41 nasceu da paixão por música e da vontade de criar beats que inspiram artistas. 
+                        Nossa equipe de produtores trabalha diariamente para criar instrumentais únicos e de alta qualidade.
+                    </p>
+                    <p class="text-gray-400 mb-6">
+                        Com mais de 5 anos no mercado, já fornecemos beats para artistas em todo o mundo, 
+                        ajudando a transformar ideias em realidade musical.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="flex items-center">
+                            <div class="bg-blue-600 bg-opacity-20 p-3 rounded-full mr-3">
+                                <i class="fas fa-music text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">+500 Beats</h4>
+                                <p class="text-gray-400 text-sm">Catálogo diversificado</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-purple-600 bg-opacity-20 p-3 rounded-full mr-3">
+                                <i class="fas fa-globe text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">+30 Países</h4>
+                                <p class="text-gray-400 text-sm">Artistas atendidos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="bg-transparent hover:bg-gray-800 text-white font-medium py-2 px-6 rounded-lg border border-gray-700 transition duration-300">
+                        Conheça Nossa Equipe
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials -->
+        <section class="mb-16 bg-gray-800 rounded-xl p-8">
+            <h2 class="text-3xl font-bold mb-8 text-center">O Que <span class="text-blue-400">Dizem</span> de Nós</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-900 p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Carlos Silva</h4>
+                            <p class="text-gray-400 text-sm">Artista Independente</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "Os beats da Zero41 elevaram minha música a outro nível. A qualidade é impressionante e o suporte é excelente."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-900 p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Ana Souza</h4>
+                            <p class="text-gray-400 text-sm">Cantora</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "Encontrei exatamente o que precisava para meu novo single. O processo de compra foi simples e rápido. Recomendo!"
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contato" class="mb-16">
+            <div class="bg-gray-800 rounded-xl p-8">
+                <h2 class="text-3xl font-bold mb-8 text-center">Entre em <span class="text-blue-400">Contato</span></h2>
+                
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <h3 class="text-xl font-bold mb-4">Informações</h3>
+                        <p class="text-gray-400 mb-6">
+                            Tem dúvidas sobre nossos beats ou licenças? Entre em contato conosco e responderemos o mais rápido possível.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-blue-600 bg-opacity-20 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Email</h4>
+                                    <p class="text-gray-400">eligebeats@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-purple-600 bg-opacity-20 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone-alt text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Telefone</h4>
+                                    <p class="text-gray-400">(41) 99870-0463</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-600 bg-opacity-20 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Localização</h4>
+                                    <p class="text-gray-400">Paraná, Brasil</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <h4 class="font-bold mb-3">Redes Sociais</h4>
+                            <div class="flex space-x-4">
+                                <a href="https://www.instagram.com/eligebeats?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://open.spotify.com/intl-pt/artist/35QouGCXgSkG2qOGnMtkXW?si=w5qGUDeaSc-fla3TIPLW2g" target="_blank" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                                    <i class="fab fa-spotify"></i>
+                                </a>
+                                <a href="https://open.spotify.com/intl-pt/artist/35QouGCXgSkG2qOGnMtkXW?si=w5qGUDeaSc-fla3TIPLW2g" target="_blank" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2">
+                        <form class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-1">Nome</label>
+                                <input type="text" id="name" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-1">Email</label>
+                                <input type="email" id="email" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-medium mb-1">Assunto</label>
+                                <input type="text" id="subject" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-medium mb-1">Mensagem</label>
+                                <textarea id="message" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition duration-300">
+                                Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="gradient-bg py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-music text-blue-500 text-2xl mr-2"></i>
+                        <span class="text-white font-bold text-xl">Zero<span class="text-blue-400">41</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        A melhor loja de beats profissionais para artistas e produtores. Qualidade garantida e licenças flexíveis.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/eligebeats?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://open.spotify.com/intl-pt/artist/35QouGCXgSkG2qOGnMtkXW?si=w5qGUDeaSc-fla3TIPLW2g" target="_blank" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-spotify text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-4">Links Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Início</a></li>
+                        <li><a href="#beats" class="text-gray-400 hover:text-white">Beats</a></li>
+                        <li><a href="#precos" class="text-gray-400 hover:text-white">Planos</a></li>
+                        <li><a href="#sobre" class="text-gray-400 hover:text-white">Sobre</a></li>
+                        <li><a href="#contato" class="text-gray-400 hover:text-white">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">
+                        Assine para receber novidades e promoções exclusivas.
+                    </p>
+                    <div class="flex">
+                        <input type="email" placeholder="Seu email" class="bg-gray-800 text-white py-2 px-4 rounded-l-lg focus:outline-none w-full">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-r-lg">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                    &copy; 2023 Zero41. Todos os direitos reservados.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Termos de Serviço</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Política de Privacidade</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Audio Player -->
+    <div class="player-controls fixed bottom-0 left-0 right-0 py-3 px-6 border-t border-gray-800 flex items-center justify-between">
+        <div class="flex items-center w-1/4">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27d1f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=50&q=80" alt="Beat cover" class="w-12 h-12 rounded mr-3">
+            <div>
+                <div class="font-medium">Urban Flow</div>
+                <div class="text-xs text-gray-400">Hip Hop • 85 BPM</div>
+            </div>
+        </div>
+        
+        <div class="w-2/4">
+            <div class="flex items-center justify-center space-x-4 mb-1">
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-random"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white rounded-full w-8 h-8 flex items-center justify-center">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+            <div class="flex items-center justify-between text-xs text-gray-400">
+                <span>1:15</span>
+                <div class="progress-bar w-full mx-2 rounded-full">
+                    <div class="progress rounded-full w-1/4"></div>
+                </div>
+                <span>3:42</span>
+            </div>
+        </div>
+        
+        <div class="w-1/4 flex justify-end items-center space-x-3">
+            <button class="text-gray-400 hover:text-white">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="text-gray-400 hover:text-white">
+                <i class="fas fa-plus"></i>
+            </button>
+            <div class="flex items-center">
+                <button class="text-gray-400 hover:text-white mr-1">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <div class="progress-bar w-20 rounded-full">
+                    <div class="progress rounded-full w-3/4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simples player functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const playButtons = document.querySelectorAll('.play-button');
+            const mainPlayButton = document.querySelector('.player-controls .fa-play').parentElement;
+            let isPlaying = false;
+            
+            playButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const beatCard = this.closest('.beat-card');
+                    const title = beatCard.querySelector('h3').textContent;
+                    const genre = beatCard.querySelector('p').textContent;
+                    const cover = beatCard.querySelector('img').src;
+                    
+                    // Update player info
+                    document.querySelector('.player-controls .font-medium').textContent = title;
+                    document.querySelector('.player-controls .text-xs').textContent = genre;
+                    document.querySelector('.player-controls img').src = cover;
+                    
+                    // Toggle play state
+                    isPlaying = !isPlaying;
+                    const icon = mainPlayButton.querySelector('i');
+                    icon.classList.toggle('fa-play', !isPlaying);
+                    icon.classList.toggle('fa-pause', isPlaying);
+                    
+                    // Simulate progress
+                    if (isPlaying) {
+                        simulateProgress();
+                    }
+                });
+            });
+            
+            mainPlayButton.addEventListener('click', function() {
+                isPlaying = !isPlaying;
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-play', !isPlaying);
+                icon.classList.toggle('fa-pause', isPlaying);
+                
+                if (isPlaying) {
+                    simulateProgress();
+                }
+            });
+            
+            function simulateProgress() {
+                let progress = 0;
+                const progressBar = document.querySelector('.player-controls .progress');
+                const timeDisplay = document.querySelector('.player-controls span:first-child');
+                
+                const interval = setInterval(() => {
+                    if (!isPlaying) {
+                        clearInterval(interval);
+                        return;
+                    }
+                    
+                    progress += 0.5;
+                    const percent = Math.min(progress / 220 * 100, 100);
+                    progressBar.style.width = percent + '%';
+                    
+                    // Update time display
+                    const minutes = Math.floor(progress / 60);
+                    const seconds = Math.floor(progress % 60).toString().padStart(2, '0');
+                    timeDisplay.textContent = `${minutes}:${seconds}`;
+                    
+                    if (progress >= 220) {
+                        isPlaying = false;
+                        mainPlayButton.querySelector('i').classList.remove('fa-pause');
+                        mainPlayButton.querySelector('i').classList.add('fa-play');
+                        clearInterval(interval);
+                    }
+                }, 500);
+            }
+            
+            // Add to cart functionality
+            const addToCartButtons = document.querySelectorAll('.beat-card button:last-child');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const beatTitle = this.closest('.beat-card').querySelector('h3').textContent;
+                    
+                    // Create notification
+                    const notification = document.createElement('div');
+                    notification.className = 'fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg flex items-center animate-fade-in';
+                    notification.innerHTML = `
+                        <i class="fas fa-check-circle mr-2"></i>
+                        "${beatTitle}" adicionado ao carrinho!
+                    `;
+                    
+                    document.body.appendChild(notification);
+                    
+                    // Remove notification after 3 seconds
+                    setTimeout(() => {
+                        notification.classList.remove('animate-fade-in');
+                        notification.classList.add('animate-fade-out');
+                        setTimeout(() => notification.remove(), 300);
+                    }, 3000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
